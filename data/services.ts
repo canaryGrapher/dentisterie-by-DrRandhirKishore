@@ -1,0 +1,68 @@
+import { Service } from '@/types';
+
+export const SERVICES: Service[] = [
+  {
+    id: 'rct',
+    title: 'Root Canal Treatment',
+    description: 'Painless, highly precise therapy using advanced microscopic techniques.',
+    longDescription: 'Experience the precision of Microscopic Endodontics. Our advanced technology ensures higher success rates and faster recovery through minimally invasive procedures.',
+    image: 'https://ik.imagekit.io/dentisterie/Main%20Website/Services/RCT.jpg',
+    icon: 'Microscope',
+    tag: 'Speciality',
+  },
+  {
+    id: 'implants',
+    title: 'Dental Implants',
+    description: 'Scientifically planned, natural-looking & long-lasting implants.',
+    longDescription: 'Restore your smile with implants that look, feel, and function like natural teeth. We use world-class protocols and materials from Italy and the USA.',
+    image: 'https://ik.imagekit.io/dentisterie/Main%20Website/Services/Dental%20Implants',
+    icon: 'Activity',
+    tag: 'Advanced',
+  },
+  {
+    id: 'cosmetic',
+    title: 'Cosmetic Dentistry',
+    description: 'Includes veneers, whitening, and esthetic restorations.',
+    longDescription: 'Transform your esthetics with high-grade veneers and professional whitening treatments tailored to your facial symmetry.',
+    image: 'https://ik.imagekit.io/dentisterie/Main%20Website/Services/Cosmetic%20Dentistry',
+    icon: 'Sparkles',
+    tag: 'Cosmetic',
+  },
+  {
+    id: 'smile-design',
+    title: 'Smile Design',
+    description: 'Digital smile preview and facial analysis for custom veneers.',
+    longDescription: 'We use digital imaging to preview your final look before we even start. Precision mapping ensures your new smile fits your personality and features perfectly.',
+    image: 'https://ik.imagekit.io/dentisterie/Main%20Website/Services/Smile%20Design',
+    icon: 'Smile',
+    tag: 'Esthetic',
+  },
+  {
+    id: 'invisalign',
+    title: 'Invisalign & Aligners',
+    description: 'Clear, comfortable path to a perfectly aligned smile without the need for traditional metal wires.',
+    longDescription: 'Advanced clear aligner technology for discreet orthodontic treatment. Custom-made aligners that gradually move your teeth into perfect alignment.',
+    image: 'https://ik.imagekit.io/dentisterie/Main%20Website/Services/Invisalign',
+    icon: 'Align',
+    tag: 'Orthodontics',
+  },
+  {
+    id: 'whitening',
+    title: 'Teeth Whitening',
+    description: 'Professional-grade brightening with sensitivity protection for radiant, confidence-boosting results.',
+    longDescription: 'Safe and effective professional teeth whitening treatments that deliver dramatic results while protecting your enamel and reducing sensitivity.',
+    image: 'https://ik.imagekit.io/dentisterie/Main%20Website/Services/Teeth%20Whitening?updatedAt=1766257479069',
+    icon: 'Sparkles',
+    tag: 'Cosmetic',
+  },
+  {
+    id: 'cad-cam',
+    title: 'CAD-CAM Crowns',
+    description: 'Perfect fit and shade match with our in-house digital laboratory. High-strength ceramic restorations.',
+    longDescription: 'State-of-the-art digital crown fabrication using CAD-CAM technology for precise, durable, and aesthetically perfect restorations.',
+    image: 'https://ik.imagekit.io/dentisterie/Main%20Website/Services/Cad%20Cam%20Crowns',
+    icon: 'Crown',
+    tag: 'Digital',
+  },
+];
+
