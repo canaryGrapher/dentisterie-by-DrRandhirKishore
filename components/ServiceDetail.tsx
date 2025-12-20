@@ -89,7 +89,7 @@ const ServiceDetail: React.FC<ServiceDetailProps> = ({ service, onClose }) => {
         <div className="max-w-4xl mx-auto px-6 text-center space-y-8">
           <h3 className="text-[10px] font-bold tracking-[0.5em] text-brand-purple uppercase">The Commitment</h3>
           <p className="text-2xl md:text-3xl font-serif-elegant italic text-gray-500 leading-relaxed">
-            "{details.overview}"
+            &ldquo;{details.overview}&rdquo;
           </p>
         </div>
       </section>

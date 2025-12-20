@@ -3,6 +3,7 @@ import { Plus_Jakarta_Sans, Cormorant_Garamond } from 'next/font/google';
 import './globals.css';
 import { CLINIC_INFO } from '@/data/clinic';
 import { SERVICES } from '@/data/services';
+import Analytics from '@/components/Analytics';
 
 const plusJakarta = Plus_Jakarta_Sans({
   subsets: ['latin'],
@@ -91,6 +92,7 @@ export default function RootLayout({
   return (
     <html lang="en" className="scroll-smooth">
       <body className={`${plusJakarta.variable} ${cormorant.variable} font-sans`}>
+        <Analytics />
         {children}
       </body>
     </html>

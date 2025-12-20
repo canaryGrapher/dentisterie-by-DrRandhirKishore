@@ -126,6 +126,26 @@ The site can be deployed on:
 - **AWS Amplify**
 - Any platform supporting Next.js
 
+## Analytics Setup
+
+The website includes support for Google Analytics and Microsoft Clarity. To enable them:
+
+1. Create a `.env.local` file in the root directory
+2. Add your tracking IDs:
+
+```env
+# Google Analytics Tracking ID (format: G-XXXXXXXXXX)
+NEXT_PUBLIC_GA_ID=G-XXXXXXXXXX
+
+# Microsoft Clarity Project ID
+NEXT_PUBLIC_CLARITY_ID=your-clarity-project-id
+```
+
+3. Get your Google Analytics ID from [Google Analytics](https://analytics.google.com/)
+4. Get your Clarity Project ID from [Microsoft Clarity](https://clarity.microsoft.com/)
+
+The analytics scripts will automatically load if the environment variables are set.
+
 ## Customization
 
 ### Updating Clinic Information

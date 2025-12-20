@@ -53,7 +53,7 @@ const AboutSection: React.FC = () => {
                   A visionary in modern dentistry, combining Italian artistry with American clinical precision. Trained in Rome and Houston, his approach is defined by microscopic accuracy.
                 </p>
                 <p>
-                  With 17 years of experience, he has established a legacy in Esthetic Dentistry. His philosophy: <span className="text-brand-dark font-medium italic">"Restoration should be a masterpiece of both function and form."</span>
+                  With 17 years of experience, he has established a legacy in Esthetic Dentistry. His philosophy: <span className="text-brand-dark font-medium italic">&ldquo;Restoration should be a masterpiece of both function and form.&rdquo;</span>
                 </p>
               </div>
             </div>

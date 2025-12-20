@@ -85,7 +85,7 @@ const Hero: React.FC = () => {
             {[...testimonials, ...testimonials].map((t, i) => (
               <div key={i} className="inline-block relative max-w-[30vw] min-w-[280px]">
                 <div className="flex items-start gap-2 pr-4">
-                  <div className="text-brand-purple/20 text-5xl md:text-6xl font-serif-elegant leading-none flex-shrink-0">"</div>
+                  <div className="text-brand-purple/20 text-5xl md:text-6xl font-serif-elegant leading-none flex-shrink-0">&ldquo;</div>
                   <div className="flex flex-col gap-2 flex-1 min-w-0">
                     <p className="text-lg md:text-xl font-serif-elegant italic text-gray-700 whitespace-normal break-words leading-relaxed">
                       {t.text}

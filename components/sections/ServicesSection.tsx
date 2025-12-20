@@ -32,7 +32,7 @@ const ServicesSection: React.FC<ServicesSectionProps> = ({ onExploreService }) =
           <div className="lg:col-span-4">
              <div className="border-l border-brand-gold pl-6 py-1">
                <p className="text-lg text-gray-500 leading-relaxed italic font-light">
-                 "Every treatment is a bespoke journey of artistry and science."
+                 &ldquo;Every treatment is a bespoke journey of artistry and science.&rdquo;
                </p>
              </div>
           </div>
