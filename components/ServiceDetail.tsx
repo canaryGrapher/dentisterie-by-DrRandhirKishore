@@ -122,7 +122,7 @@ const ServiceDetail: React.FC<ServiceDetailProps> = ({ service, onClose }) => {
                       src={step.image} 
                       fill
                       alt={step.label} 
-                      className="object-cover grayscale-[0.2] group-hover:grayscale-0 transition-all duration-1000 group-hover:scale-105" 
+                      className="object-cover transition-all duration-1000 group-hover:scale-105" 
                     />
                     <div className="absolute inset-0 bg-brand-purple/5 opacity-50 group-hover:opacity-0 transition-opacity"></div>
                   </div>

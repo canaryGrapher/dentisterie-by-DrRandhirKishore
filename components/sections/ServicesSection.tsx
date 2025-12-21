@@ -50,7 +50,7 @@ const ServicesSection: React.FC<ServicesSectionProps> = ({ onExploreService }) =
                   src={s.image} 
                   fill
                   alt={s.title} 
-                  className="object-cover grayscale-[0.3] group-hover:grayscale-0 group-hover:scale-110 transition-all duration-1000" 
+                  className="object-cover group-hover:scale-110 transition-all duration-1000" 
                 />
                 <div className="absolute inset-0 bg-brand-purple/5 group-hover:bg-transparent transition-colors duration-700"></div>
                 <div className="absolute top-4 right-4 bg-white/90 backdrop-blur-sm px-4 py-1.5 rounded-full border border-white/20">
