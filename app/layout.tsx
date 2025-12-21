@@ -5,6 +5,7 @@ import { CLINIC_INFO } from '@/data/clinic';
 import { SERVICES } from '@/data/services';
 import Analytics from '@/components/Analytics';
 import StructuredData from '@/components/StructuredData';
+import FaviconLinks from '@/components/FaviconLinks';
 
 const plusJakarta = Plus_Jakarta_Sans({
   subsets: ['latin'],
@@ -116,6 +117,23 @@ export const metadata: Metadata = {
   verification: {
     google: 'your-google-verification-code',
   },
+  icons: {
+    icon: [
+      { url: '/favicons/favicon-96x96.png', sizes: '96x96', type: 'image/png' },
+      { url: '/favicons/favicon.svg', type: 'image/svg+xml' },
+      { url: '/favicons/favicon.ico', sizes: 'any' },
+    ],
+    apple: [
+      { url: '/favicons/apple-touch-icon.png', sizes: '180x180', type: 'image/png' },
+    ],
+    shortcut: '/favicons/favicon.ico',
+  },
+  manifest: '/favicons/site.webmanifest',
+  appleWebApp: {
+    title: CLINIC_INFO.name,
+    capable: true,
+    statusBarStyle: 'default',
+  },
   other: {
     'geo.region': 'IN-DL',
     'geo.placename': 'New Delhi',
@@ -142,6 +160,7 @@ export default function RootLayout({
   return (
     <html lang="en" className="scroll-smooth">
       <body className={`${plusJakarta.variable} ${cormorant.variable} font-sans`}>
+        <FaviconLinks />
         <StructuredData />
         <Analytics />
         {children}

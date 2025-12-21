@@ -146,6 +146,25 @@ NEXT_PUBLIC_CLARITY_ID=your-clarity-project-id
 
 The analytics scripts will automatically load if the environment variables are set.
 
+## Favicon Setup
+
+The website is configured to use favicons from the `public/favicons/` directory. To add your favicons:
+
+1. Place the following files in `public/favicons/`:
+   - `favicon-96x96.png` - 96x96 PNG favicon
+   - `favicon.svg` - SVG favicon (scalable)
+   - `favicon.ico` - Traditional ICO favicon
+   - `apple-touch-icon.png` - 180x180 PNG for Apple devices
+
+2. The `site.webmanifest` file is already configured and will reference these files.
+
+3. You can generate these favicons using:
+   - [Favicon Generator](https://www.favicon-generator.org/)
+   - [RealFaviconGenerator](https://realfavicongenerator.net/)
+   - [Favicon.io](https://favicon.io/)
+
+The favicon links are automatically added to the page head via the `FaviconLinks` component.
+
 ## Customization
 
 ### Updating Clinic Information

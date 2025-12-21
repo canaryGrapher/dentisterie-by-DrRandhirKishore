@@ -1,0 +1,28 @@
+{
+  "name": "Dentisterie",
+  "short_name": "Dentisterie",
+  "description": "Premium Dental Clinic in Greater Kailash-1, New Delhi by Dr. Randhir Kishore",
+  "orientation": "portrait",
+  "lang": "en-IN",
+  "categories": ["health", "dental", "clinic", "doctor", "randhir kishore", "dentist"],
+  "keywords": ["dental clinic", "dental clinic in greater kailash-1", "dental clinic in new delhi", "dental clinic in delhi", "dental clinic in india", "dental clinic in greater kailash", "dental clinic in new delhi", "dental clinic in delhi", "dental clinic in india", "dental clinic in greater kailash-1", "dental clinic in new delhi", "dental clinic in delhi", "dental clinic in india", "dental clinic in greater kailash-1", "dental clinic in new delhi", "dental clinic in delhi", "dental clinic in india", "dentist", "dentist in greater kailash-1", "dentist in new delhi", "dentist in delhi", "dentist in india", "dentist in greater kailash", "dentist in new delhi", "dentist in delhi", "dentist in india"],
+  "author": "yasharyan.dev",
+  "publisher": "yasharyan.dev",
+  "icons": [
+    {
+      "src": "/favicons/web-app-manifest-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "/favicons/web-app-manifest-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "theme_color": "#ffffff",
+  "background_color": "#ffffff",
+  "display": "standalone"
+}
