@@ -12,7 +12,7 @@ const Logo: React.FC<{ className?: string }> = ({ className = "" }) => {
             <path d="M10,5 Q50,20 90,5" />
           </svg>
         </div>
-        <span className="text-[10px] md:text-[12px] font-serif-elegant tracking-widest text-brand-teal uppercase mt-1 self-end font-medium italic">
+        <span className="text-[10px] md:text-[12px] font-serif-elegant tracking-widest text-brand-teal uppercase mt-1 self-center font-medium italic">
           Dr. Randhir Kishore
         </span>
       </div>
