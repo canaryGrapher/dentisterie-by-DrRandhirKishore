@@ -24,8 +24,9 @@ export async function generateStaticParams() {
 }
 
 // Generate metadata for each service page
-export async function generateMetadata({ params }: { params: { slug: string } }): Promise<Metadata> {
-  const service = SERVICES.find(s => s.id === params.slug);
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
+  const { slug } = await params;
+  const service = SERVICES.find(s => s.id === slug);
   
   if (!service) {
     return {
@@ -76,7 +77,7 @@ export async function generateMetadata({ params }: { params: { slug: string } })
     openGraph: {
       title: seoTitle,
       description: seoDescription,
-      url: `https://dentisterie.co.in/services/${params.slug}`,
+      url: `https://dentisterie.co.in/services/${slug}`,
       siteName: 'Dentisterie',
       images: [
         {
@@ -96,7 +97,7 @@ export async function generateMetadata({ params }: { params: { slug: string } })
       images: [service.image],
     },
     alternates: {
-      canonical: `https://dentisterie.co.in/services/${params.slug}`,
+      canonical: `https://dentisterie.co.in/services/${slug}`,
     },
     other: {
       'geo.region': 'IN-DL',
@@ -108,8 +109,9 @@ export async function generateMetadata({ params }: { params: { slug: string } })
 }
 
 // Service page component
-export default function ServicePage({ params }: { params: { slug: string } }) {
-  const service = SERVICES.find(s => s.id === params.slug);
+export default async function ServicePage({ params }: { params: Promise<{ slug: string }> }) {
+  const { slug } = await params;
+  const service = SERVICES.find(s => s.id === slug);
   
   if (!service) {
     notFound();
@@ -144,7 +146,7 @@ export default function ServicePage({ params }: { params: { slug: string } }) {
     },
     'availableChannel': {
       '@type': 'ServiceChannel',
-      'serviceUrl': `https://dentisterie.co.in/services/${params.slug}`,
+      'serviceUrl': `https://dentisterie.co.in/services/${slug}`,
       'servicePhone': CLINIC_INFO.contact.phone
     }
   };
