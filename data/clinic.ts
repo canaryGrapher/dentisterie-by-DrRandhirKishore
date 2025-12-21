@@ -15,10 +15,10 @@ export const CLINIC_INFO = {
     phone: '+918595354050',
     whatsapp: '918595354050',
     email: 'info@dentisterie.in',
-    phoneCardTitle: 'Voice Call Us',
+    phoneCardTitle: 'Call to book an appointment',
     phoneHoverText: 'Call Now',
     whatsappCardTitle: 'Instant Messaging',
-    whatsappCardSubtitle: 'Text us on WhatsApp',
+    whatsappCardSubtitle: 'Chat on WhatsApp to book',
     whatsappHoverText: 'Chat Now',
   },
   hours: {

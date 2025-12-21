@@ -68,7 +68,7 @@ const ServiceDetail: React.FC<ServiceDetailProps> = ({ service, onClose }) => {
           src={details.heroImage} 
           fill
           alt={service.title} 
-          className="object-cover scale-105" 
+          className="object-cover scale-105"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-brand-offwhite via-brand-dark/10 to-transparent"></div>
         <div className="absolute bottom-20 left-0 w-full px-6">
@@ -122,7 +122,7 @@ const ServiceDetail: React.FC<ServiceDetailProps> = ({ service, onClose }) => {
                       src={step.image} 
                       fill
                       alt={step.label} 
-                      className="object-cover transition-all duration-1000 group-hover:scale-105" 
+                      className="object-cover transition-all duration-1000 group-hover:scale-105"
                     />
                     <div className="absolute inset-0 bg-brand-purple/5 opacity-50 group-hover:opacity-0 transition-opacity"></div>
                   </div>

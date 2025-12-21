@@ -1,6 +1,5 @@
 'use client';
 
-import { useState } from 'react';
 import Navbar from '@/components/Navbar';
 import Hero from '@/components/sections/Hero';
 import PhilosophySection from '@/components/sections/PhilosophySection';
@@ -10,11 +9,8 @@ import AboutSection from '@/components/sections/AboutSection';
 import GallerySection from '@/components/sections/GallerySection';
 import ContactSection from '@/components/sections/ContactSection';
 import Footer from '@/components/Footer';
-import ServiceDetail from '@/components/ServiceDetail';
 
 export default function Home() {
-  const [activeService, setActiveService] = useState<any>(null);
-
   return (
     <div className="min-h-screen selection:bg-brand-purple selection:text-white bg-brand-offwhite">
       <Navbar />
@@ -24,7 +20,7 @@ export default function Home() {
         <PhilosophySection />
         <SanctuarySection />
         <div className="reveal">
-          <ServicesSection onExploreService={(s) => setActiveService(s)} />
+          <ServicesSection />
         </div>
         <div className="reveal">
           <AboutSection />
@@ -38,13 +34,6 @@ export default function Home() {
       </main>
 
       <Footer />
-
-      {activeService && (
-        <ServiceDetail 
-          service={activeService} 
-          onClose={() => setActiveService(null)} 
-        />
-      )}
     </div>
   );
 }

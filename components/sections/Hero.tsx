@@ -57,6 +57,7 @@ const Hero: React.FC = () => {
                 fill
                 className="object-cover group-hover:scale-105 transition-transform duration-1000" 
                 alt="Boutique Clinic"
+                priority
               />
               <div className="absolute inset-0 bg-gradient-to-tr from-brand-purple/10 via-transparent to-brand-glow/10 pointer-events-none"></div>
             </div>
