@@ -101,8 +101,8 @@ const ContactSection: React.FC = () => {
                 </div>
                 <div>
                   <h4 className="text-[10px] font-bold uppercase tracking-widest text-gray-400 mb-1">{CLINIC_INFO.contact.phoneCardTitle}</h4>
-                  <p className="text-lg font-bold text-brand-purple">{CLINIC_INFO.contact.phone}</p>
-                  <span className="text-[9px] text-brand-purple font-bold uppercase tracking-widest mt-2 block opacity-0 group-hover:opacity-100 transition-opacity">{CLINIC_INFO.contact.phoneHoverText}</span>
+                  <p className="text-md md:text-lg font-bold text-brand-purple">{CLINIC_INFO.contact.phone}</p>
+                  <span className="text-[9px] md:text-sm text-brand-purple font-bold uppercase tracking-widest mt-2 block opacity-0 group-hover:opacity-100 transition-opacity">{CLINIC_INFO.contact.phoneHoverText}</span>
                 </div>
               </Link>
 
@@ -118,8 +118,8 @@ const ContactSection: React.FC = () => {
                 </div>
                 <div>
                   <h4 className="text-[10px] font-bold uppercase tracking-widest text-gray-400 mb-1">{CLINIC_INFO.contact.whatsappCardTitle}</h4>
-                  <p className="text-sm font-bold text-brand-dark">{CLINIC_INFO.contact.whatsappCardSubtitle}</p>
-                  <span className="text-[9px] text-brand-whatsapp font-bold uppercase tracking-widest mt-2 block opacity-0 group-hover:opacity-100 transition-opacity">{CLINIC_INFO.contact.whatsappHoverText}</span>
+                  <p className="text-md md:text-lg font-bold text-brand-dark">{CLINIC_INFO.contact.whatsappCardSubtitle}</p>
+                  <span className="text-[9px] md:text-sm text-brand-whatsapp font-bold uppercase tracking-widest mt-2 block opacity-0 group-hover:opacity-100 transition-opacity">{CLINIC_INFO.contact.whatsappHoverText}</span>
                 </div>
               </Link>
             </div>
