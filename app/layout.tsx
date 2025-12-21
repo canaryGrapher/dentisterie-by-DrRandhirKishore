@@ -4,6 +4,7 @@ import './globals.css';
 import { CLINIC_INFO } from '@/data/clinic';
 import { SERVICES } from '@/data/services';
 import Analytics from '@/components/Analytics';
+import { Analytics as VercelAnalytics } from "@vercel/analytics/next"
 import StructuredData from '@/components/StructuredData';
 import FaviconLinks from '@/components/FaviconLinks';
 import TawkTo from '@/components/TawkTo';
@@ -164,6 +165,7 @@ export default function RootLayout({
         <FaviconLinks />
         <StructuredData />
         <Analytics />
+        <VercelAnalytics />
         <TawkTo />
         {children}
       </body>
