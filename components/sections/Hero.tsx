@@ -27,7 +27,7 @@ const Hero: React.FC = () => {
               <StarIcon className="w-3 h-3 text-brand-purple fill-current" />
               <span className="text-[10px] font-bold uppercase tracking-[0.25em] text-brand-purple">Clinical Excellence</span>
             </div>
-            <p className="text-[11px] font-bold tracking-[0.6em] text-brand-wood uppercase ml-1 italic opacity-80">Smile beyond ordinance</p>
+            <p className="text-[11px] font-bold tracking-[0.6em] text-brand-wood uppercase ml-1 italic opacity-80">Smile beyond ordinary</p>
           </div>
           
           <div className="space-y-8">
