@@ -6,6 +6,7 @@ import { SERVICES } from '@/data/services';
 import Analytics from '@/components/Analytics';
 import StructuredData from '@/components/StructuredData';
 import FaviconLinks from '@/components/FaviconLinks';
+import TawkTo from '@/components/TawkTo';
 
 const plusJakarta = Plus_Jakarta_Sans({
   subsets: ['latin'],
@@ -163,6 +164,7 @@ export default function RootLayout({
         <FaviconLinks />
         <StructuredData />
         <Analytics />
+        <TawkTo />
         {children}
       </body>
     </html>

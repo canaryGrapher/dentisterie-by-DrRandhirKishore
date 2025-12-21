@@ -19,7 +19,7 @@ export const TESTIMONIALS: Testimonial[] = [
   },
   {
     id: '3',
-    name: 'Shritu Kishore',
+    name: 'Shritu Kumari',
     rating: 5,
     text: 'Friendly staff, gentle dentist, and great results. I felt comfortable the entire visit. Highly recommend!',
     source: 'Google Review',
