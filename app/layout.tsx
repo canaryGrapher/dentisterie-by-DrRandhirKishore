@@ -20,7 +20,7 @@ const cormorant = Cormorant_Garamond({
 });
 
 const serviceNames = SERVICES.map(s => s.title).join(', ');
-const siteUrl = 'https://dentisterie.in';
+const siteUrl = 'https://dentisterie.co.in';
 const ogImageUrl = 'https://ik.imagekit.io/dentisterie/Main%20Website/Dr.%20Randhir%20Kishore';
 
 // Enhanced description based on hero section
@@ -54,6 +54,21 @@ export const metadata: Metadata = {
     'teeth alignment',
     'dental restoration',
     'boutique dental clinic',
+    'new delhi',
+    'delhi',
+    'rct',
+    'tooth extraction',
+    'tooth replacement',
+    'tooth whitening',
+    'tooth bleaching',
+    'tooth whitening',
+    'tooth polishing',
+    'tooth cleaning',
+    'tooth descaling',
+    'tooth scaling',
+    'dental implants',
+    'randhir kishore',
+    'randhir kishore dentist',
   ].join(', '),
   authors: [{ name: CLINIC_INFO.doctorName, url: siteUrl }],
   creator: CLINIC_INFO.doctorName,
