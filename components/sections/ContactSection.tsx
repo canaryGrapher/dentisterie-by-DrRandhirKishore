@@ -74,21 +74,6 @@ const ContactSection: React.FC = () => {
 
             {/* Info Cards Grid (2x2 Layout) */}
             <div className="grid grid-cols-2 gap-4" id="contact-cards">
-              {/* Phone Card */}
-              <Link
-                href={`tel:${CLINIC_INFO.contact.phone.replace(/\s/g, '')}`}
-                className="bg-white p-6 rounded-[32px] border border-transparent hover:border-brand-purple/20 shadow-sm hover:shadow-xl transition-all duration-500 group flex flex-col justify-between h-48"
-              >
-                <div className="w-12 h-12 rounded-2xl bg-brand-purple/5 flex items-center justify-center text-brand-purple group-hover:bg-brand-purple group-hover:text-white transition-all">
-                  <HomeIcon className="w-[22px] h-[22px]" />
-                </div>
-                <div>
-                  <h4 className="text-[10px] font-bold uppercase tracking-widest text-gray-400 mb-1">{CLINIC_INFO.contact.phoneCardTitle}</h4>
-                  <p className="text-md md:text-lg font-bold text-brand-purple">{CLINIC_INFO.contact.phone}</p>
-                  <span className="text-[9px] md:text-sm text-brand-purple font-bold uppercase tracking-widest mt-2 block opacity-0 group-hover:opacity-100 transition-opacity">{CLINIC_INFO.contact.phoneHoverText}</span>
-                </div>
-              </Link>
-
               {/* WhatsApp Card */}
               <Link
                 href={`https://wa.me/${CLINIC_INFO.contact.whatsapp}`}
@@ -105,6 +90,33 @@ const ContactSection: React.FC = () => {
                   <span className="text-[9px] md:text-sm text-brand-whatsapp font-bold uppercase tracking-widest mt-2 block opacity-0 group-hover:opacity-100 transition-opacity">{CLINIC_INFO.contact.whatsappHoverText}</span>
                 </div>
               </Link>
+
+              {/* Phone Card */}
+              <Link
+                href={`tel:${CLINIC_INFO.contact.phone.replace(/\s/g, '')}`}
+                className="bg-white p-6 rounded-[32px] border border-transparent hover:border-brand-purple/20 shadow-sm hover:shadow-xl transition-all duration-500 group flex flex-col justify-between h-48"
+              >
+                <div className="w-12 h-12 rounded-2xl bg-brand-purple/5 flex items-center justify-center text-brand-purple group-hover:bg-brand-purple group-hover:text-white transition-all">
+                  <HomeIcon className="w-[22px] h-[22px]" />
+                </div>
+                <div>
+                  <h4 className="text-[10px] font-bold uppercase tracking-widest text-gray-400 mb-1">{CLINIC_INFO.contact.phoneCardTitle}</h4>
+                  <p className="text-md md:text-lg font-bold text-brand-purple">{CLINIC_INFO.contact.phone}</p>
+                  <span className="text-[9px] md:text-sm text-brand-purple font-bold uppercase tracking-widest mt-2 block opacity-0 group-hover:opacity-100 transition-opacity">{CLINIC_INFO.contact.phoneHoverText}</span>
+                </div>
+              </Link>
+
+              {/* Hours Card */}
+              <div className="bg-white p-6 rounded-[32px] border border-transparent shadow-sm hover:shadow-xl transition-all duration-500 group flex flex-col justify-between h-48">
+                <div className="w-12 h-12 rounded-2xl bg-brand-purple/5 flex items-center justify-center text-brand-purple group-hover:bg-brand-purple group-hover:text-white transition-all">
+                  <ClockIcon className="w-[22px] h-[22px]" />
+                </div>
+                <div>
+                  <h4 className="text-[10px] font-bold uppercase tracking-widest text-gray-400 mb-1">{CLINIC_INFO.hours.cardTitle}</h4>
+                  <p className="text-sm font-bold text-brand-dark">{CLINIC_INFO.hours.weekdays}</p>
+                  <p className="text-[11px] text-brand-purple font-medium">{CLINIC_INFO.hours.time}</p>
+                </div>
+              </div>
 
               {/* Location Card */}
               <Link
@@ -123,17 +135,6 @@ const ContactSection: React.FC = () => {
                 </div>
               </Link>
 
-              {/* Hours Card */}
-              <div className="bg-white p-6 rounded-[32px] border border-transparent shadow-sm hover:shadow-xl transition-all duration-500 group flex flex-col justify-between h-48">
-                <div className="w-12 h-12 rounded-2xl bg-brand-purple/5 flex items-center justify-center text-brand-purple group-hover:bg-brand-purple group-hover:text-white transition-all">
-                  <ClockIcon className="w-[22px] h-[22px]" />
-                </div>
-                <div>
-                  <h4 className="text-[10px] font-bold uppercase tracking-widest text-gray-400 mb-1">{CLINIC_INFO.hours.cardTitle}</h4>
-                  <p className="text-sm font-bold text-brand-dark">{CLINIC_INFO.hours.weekdays}</p>
-                  <p className="text-[11px] text-brand-purple font-medium">{CLINIC_INFO.hours.time}</p>
-                </div>
-              </div>
 
             </div>
           </div>
