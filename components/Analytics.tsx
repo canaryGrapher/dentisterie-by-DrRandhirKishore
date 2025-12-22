@@ -2,6 +2,14 @@
 
 import Script from 'next/script';
 
+// Declare gtag function for TypeScript
+declare global {
+  interface Window {
+    dataLayer: any[];
+    gtag: (...args: any[]) => void;
+  }
+}
+
 export default function Analytics() {
   const gaId = process.env.NEXT_PUBLIC_GA_ID || '';
   const clarityId = process.env.NEXT_PUBLIC_CLARITY_ID || '';
@@ -21,9 +29,9 @@ export default function Analytics() {
             dangerouslySetInnerHTML={{
               __html: `
                 window.dataLayer = window.dataLayer || [];
-                function gtag(){dataLayer.push(arguments);}
-                gtag('js', new Date());
-                gtag('config', '${gaId}', {
+                window.gtag = window.gtag || function(){window.dataLayer.push(arguments);};
+                window.gtag('js', new Date());
+                window.gtag('config', '${gaId}', {
                   page_path: window.location.pathname,
                 });
               `,
