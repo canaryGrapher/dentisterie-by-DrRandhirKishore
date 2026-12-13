@@ -7,8 +7,8 @@ export const BOOK_HREF = '/#contact';
 export const PHONE_HREF = `tel:${CLINIC_INFO.contact.phone.replace(/\s/g, '')}`;
 export const WHATSAPP_HREF = `https://wa.me/${CLINIC_INFO.contact.whatsapp}`;
 
-export const DEFAULT_OG_IMAGE =
-  'https://ik.imagekit.io/dentisterie/Main%20Website/Dr.%20Randhir%20Kishore';
+/** Branded 1200x630 share image in /public */
+export const DEFAULT_OG_IMAGE = `${SITE_URL}/og-image.png`;
 export const DOCTOR_PHOTO =
   'https://ik.imagekit.io/dentisterie/Main%20Website/Dr.%20Randhir%20Kishore?updatedAt=1766255791430';
 export const LOGO_URL = `${SITE_URL}/favicons/web-app-manifest-512x512.png`;

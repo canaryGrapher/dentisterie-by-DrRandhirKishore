@@ -14,7 +14,7 @@ export default function ServiceProcess({ name, steps }: { name: string; steps: P
               <div className="relative aspect-[16/10] rounded-[40px] overflow-hidden shadow-xl">
                 <Image src={step.image} fill alt={`${name}, step ${i + 1}: ${step.label}`} className="object-cover" sizes="(min-width: 768px) 50vw, 100vw" />
               </div>
-              <p className="text-[10px] font-bold uppercase tracking-[0.4em] text-brand-gold">Stage 0{i + 1}</p>
+              <p className="text-[10px] font-bold uppercase tracking-[0.4em] text-brand-purple">Stage 0{i + 1}</p>
               <h3 className="text-3xl font-serif-elegant italic text-brand-dark">{step.label}</h3>
               <p className="text-lg text-gray-600 font-light leading-relaxed">{step.description}</p>
             </li>

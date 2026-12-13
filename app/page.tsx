@@ -22,13 +22,17 @@ export default function Home() {
         <Hero />
         <FlagshipLinks heading="Signature care at Dentisterie" />
         <TrustStrip />
-        <div className="reveal">
+        {/* id="services" keeps old /#services links working */}
+        <div id="services" className="reveal">
           <ServicesSection />
         </div>
         <div className="reveal">
           <AboutSection />
         </div>
-        <SanctuarySection />
+        {/* id="gallery" keeps old /#gallery links working; real cases live on /smile-gallery */}
+        <div id="gallery">
+          <SanctuarySection />
+        </div>
         <HomeFaqBlog />
         <div className="reveal">
           <ContactSection />

@@ -10,7 +10,7 @@ export default function RelatedLinks({ links, heading = 'Related pages' }: Relat
   return (
     <section className="py-12 bg-white border-t border-brand-stone/30">
       <div className="max-w-5xl mx-auto px-6">
-        <h2 className="text-[11px] font-bold uppercase tracking-[0.3em] text-gray-400 mb-5">{heading}</h2>
+        <h2 className="text-[11px] font-bold uppercase tracking-[0.3em] text-gray-600 mb-5">{heading}</h2>
         <ul className="flex flex-wrap gap-3">
           {links.map((link) => (
             <li key={link.href}>

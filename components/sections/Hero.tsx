@@ -51,7 +51,7 @@ const Hero: React.FC = () => {
             <Link href={BOOK_HREF} className="group bg-brand-dark text-white px-10 md:px-14 py-5 md:py-6 rounded-full text-[10px] font-bold tracking-[0.3em] uppercase hover:bg-brand-purple transition-all flex items-center gap-4 shadow-2xl hover:shadow-brand-purple/20 transform hover:-translate-y-1 active:scale-95">
                Book Appointment <ArrowRightIcon className="w-[18px] h-[18px] group-hover:translate-x-2 transition-transform" />
             </Link>
-            <Link href={WHATSAPP_HREF} target="_blank" rel="noopener noreferrer" className="bg-brand-whatsapp text-white px-10 py-5 md:py-6 rounded-full text-[10px] font-bold tracking-[0.3em] uppercase hover:opacity-90 transition-opacity">
+            <Link href={WHATSAPP_HREF} target="_blank" rel="noopener noreferrer" className="bg-brand-whatsapp text-brand-dark px-10 py-5 md:py-6 rounded-full text-[10px] font-bold tracking-[0.3em] uppercase hover:opacity-90 transition-opacity">
               WhatsApp Us
             </Link>
           </div>

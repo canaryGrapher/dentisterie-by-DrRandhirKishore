@@ -19,7 +19,7 @@ export function StepList({ steps }: { steps: Step[] }) {
     <ol className="grid gap-6 md:grid-cols-2">
       {steps.map((step, i) => (
         <li key={step.title} className="bg-brand-cream rounded-3xl p-6 border border-brand-stone/30">
-          <span className="text-[10px] font-bold uppercase tracking-[0.3em] text-brand-gold">Step {i + 1}</span>
+          <span className="text-[10px] font-bold uppercase tracking-[0.3em] text-brand-purple">Step {i + 1}</span>
           <h3 className="text-xl font-bold text-brand-dark mt-2 mb-2">{step.title}</h3>
           <p className="text-gray-600 leading-relaxed">{step.text}</p>
         </li>

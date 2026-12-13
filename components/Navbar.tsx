@@ -25,7 +25,7 @@ const Navbar: React.FC = () => {
           : 'max-w-full bg-white/95 backdrop-blur-sm px-12 py-5 border-b border-gray-100 shadow-none'
         }`}
       >
-        <Link href="/" aria-label="Dentisterie home" className="transition-transform hover:scale-[1.02] active:scale-95">
+        <Link href="/" className="transition-transform hover:scale-[1.02] active:scale-95">
           <Logo className={`transition-all duration-700 origin-left ${scrolled ? 'scale-[0.6] md:scale-70' : 'scale-[0.7] md:scale-90'}`} />
         </Link>
 

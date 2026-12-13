@@ -6,7 +6,7 @@ export default function Breadcrumbs({ crumbs }: { crumbs: Crumb[] }) {
   return (
     <>
       <JsonLd data={breadcrumbSchema(crumbs)} />
-      <nav aria-label="Breadcrumb" className="text-[11px] uppercase tracking-[0.2em] text-gray-400">
+      <nav aria-label="Breadcrumb" className="text-[11px] uppercase tracking-[0.2em] text-gray-600">
         <ol className="flex flex-wrap items-center gap-2">
           {crumbs.map((crumb, i) => {
             const isLast = i === crumbs.length - 1;

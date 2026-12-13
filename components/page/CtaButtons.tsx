@@ -32,7 +32,7 @@ export default function CtaButtons({ callFirst = false, tone = 'light' }: CtaBut
         href={WHATSAPP_HREF}
         target="_blank"
         rel="noopener noreferrer"
-        className={`${BASE} bg-brand-whatsapp text-white hover:opacity-90`}
+        className={`${BASE} bg-brand-whatsapp text-brand-dark hover:opacity-90`}
       >
         WhatsApp
       </Link>

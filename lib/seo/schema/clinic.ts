@@ -1,5 +1,6 @@
 import { CLINIC_INFO } from '@/data/clinic';
-import { absoluteUrl, DEFAULT_OG_IMAGE, GEO, LOGO_URL, POSTAL_CODE, SITE_URL } from '@/lib/site';
+import { ACTIVE_SOCIAL_LINKS, GOOGLE_BUSINESS_URL } from '@/data/social';
+import { absoluteUrl, DEFAULT_OG_IMAGE, DOCTOR_PHOTO, GEO, LOGO_URL, POSTAL_CODE, SITE_URL } from '@/lib/site';
 
 export const CLINIC_ID = `${SITE_URL}/#clinic`;
 export const DOCTOR_ID = `${SITE_URL}/dr-randhir-kishore#person`;
@@ -26,7 +27,7 @@ export function clinicSchema() {
       'Premium dental clinic in Greater Kailash 1, New Delhi for smile design, full mouth rehabilitation, dental implants and microscopic root canal treatment.',
     url: SITE_URL,
     logo: LOGO_URL,
-    image: DEFAULT_OG_IMAGE,
+    image: [DOCTOR_PHOTO, DEFAULT_OG_IMAGE],
     telephone: CLINIC_INFO.contact.phone,
     email: CLINIC_INFO.contact.email,
     address: postalAddress,
@@ -45,6 +46,7 @@ export function clinicSchema() {
     founder: { '@id': DOCTOR_ID },
     employee: { '@id': DOCTOR_ID },
     medicalSpecialty: ['Dentistry', 'Endodontics', 'Prosthodontics', 'Orthodontics'],
+    sameAs: [GOOGLE_BUSINESS_URL, ...ACTIVE_SOCIAL_LINKS.map((link) => link.url)].filter(Boolean),
   };
 }
 
