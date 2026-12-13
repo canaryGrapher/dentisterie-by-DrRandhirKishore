@@ -4,12 +4,13 @@ import React from 'react';
 import Link from 'next/link';
 import Logo from './Logo';
 import { CLINIC_INFO } from '@/data/clinic';
+import { FOOTER_COLUMNS } from '@/data/navigation';
 
 const Footer: React.FC = () => {
   return (
     <footer className="bg-white pt-24 pb-12 border-t border-gray-100">
       <div className="max-w-7xl mx-auto px-6">
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-12 mb-20">
+        <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-6 gap-12 mb-20">
           <div className="md:col-span-1">
             <Logo className="mb-8" />
             <p className="text-gray-500 text-sm leading-relaxed max-w-xs">
@@ -17,19 +18,21 @@ const Footer: React.FC = () => {
             </p>
           </div>
 
-          <div>
-            <h4 className="font-bold uppercase tracking-widest text-xs mb-8">Navigation</h4>
-            <ul className="space-y-4 text-sm text-gray-600">
-              <li><Link href="#home" className="hover:text-brand-purple transition-colors">Home</Link></li>
-              <li><Link href="#services" className="hover:text-brand-purple transition-colors">Treatments</Link></li>
-              <li><Link href="#gallery" className="hover:text-brand-purple transition-colors">Gallery</Link></li>
-              <li><Link href="#about" className="hover:text-brand-purple transition-colors">The Doctor</Link></li>
-              <li><Link href="#contact" className="hover:text-brand-purple transition-colors">Book Appointment</Link></li>
-            </ul>
-          </div>
+          {FOOTER_COLUMNS.map((column) => (
+            <div key={column.title}>
+              <h2 className="font-bold uppercase tracking-widest text-xs mb-8">{column.title}</h2>
+              <ul className="space-y-3 text-sm text-gray-600">
+                {column.links.map((link) => (
+                  <li key={link.href}>
+                    <Link href={link.href} className="hover:text-brand-purple transition-colors">{link.name}</Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
 
           <div>
-            <h4 className="font-bold uppercase tracking-widest text-xs mb-8">Hours & Info</h4>
+            <h2 className="font-bold uppercase tracking-widest text-xs mb-8">Hours & Info</h2>
             <div className="space-y-6">
               <div>
                 <p className="text-[10px] font-bold uppercase tracking-widest text-gray-400 mb-2">Address</p>
@@ -44,7 +47,7 @@ const Footer: React.FC = () => {
           </div>
 
           <div>
-            <h4 className="font-bold uppercase tracking-widest text-xs mb-8">Connect</h4>
+            <h2 className="font-bold uppercase tracking-widest text-xs mb-8">Connect</h2>
             <div className="space-y-6">
               <div>
                 <p className="text-[10px] font-bold uppercase tracking-widest text-gray-400 mb-2">Concierge Phone</p>

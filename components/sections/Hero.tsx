@@ -5,6 +5,9 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowRightIcon, StarIcon } from '@radix-ui/react-icons';
 import { TESTIMONIALS } from '@/data/testimonials';
+import { CLINIC_INFO } from '@/data/clinic';
+import { PAGES } from '@/data/seo';
+import { BOOK_HREF, WHATSAPP_HREF } from '@/lib/site';
 
 const Hero: React.FC = () => {
   // Use all testimonials (4 or more)
@@ -31,19 +34,25 @@ const Hero: React.FC = () => {
           </div>
           
           <div className="space-y-8">
-            <h1 className="text-6xl md:text-8xl lg:text-[110px] font-serif-elegant italic text-brand-dark leading-[0.9] relative">
-              The Art of <br /> 
+            <p aria-hidden="true" className="text-6xl md:text-8xl lg:text-[110px] font-serif-elegant italic text-brand-dark leading-[0.9] relative">
+              The Art of <br />
               <span className="not-italic font-bold tracking-tighter uppercase text-brand-purple block mt-2">Precision</span>
-              <div className="absolute -bottom-4 left-0 w-48 h-1 bg-brand-gold/30 blur-[2px]"></div>
+              <span className="absolute -bottom-4 left-0 w-48 h-1 bg-brand-gold/30 blur-[2px]"></span>
+            </p>
+            <h1 className="text-2xl md:text-3xl font-bold text-brand-dark leading-snug max-w-xl">
+              {PAGES.home.h1}
             </h1>
-            <p className="text-xl md:text-2xl text-gray-400 leading-relaxed max-w-lg font-light">
-              Where world-class science meets the hospitality of a boutique sanctuary. Crafted for the discerning.
+            <p className="text-lg md:text-xl text-gray-500 leading-relaxed max-w-lg font-light">
+              {PAGES.home.subheading}
             </p>
           </div>
           
           <div className="flex flex-wrap items-center gap-6 md:gap-10 pt-4">
-            <Link href="#contact" className="group bg-brand-dark text-white px-10 md:px-14 py-5 md:py-6 rounded-full text-[10px] font-bold tracking-[0.3em] uppercase hover:bg-brand-purple transition-all flex items-center gap-4 shadow-2xl hover:shadow-brand-purple/20 transform hover:-translate-y-1 active:scale-95">
+            <Link href={BOOK_HREF} className="group bg-brand-dark text-white px-10 md:px-14 py-5 md:py-6 rounded-full text-[10px] font-bold tracking-[0.3em] uppercase hover:bg-brand-purple transition-all flex items-center gap-4 shadow-2xl hover:shadow-brand-purple/20 transform hover:-translate-y-1 active:scale-95">
                Book Appointment <ArrowRightIcon className="w-[18px] h-[18px] group-hover:translate-x-2 transition-transform" />
+            </Link>
+            <Link href={WHATSAPP_HREF} target="_blank" rel="noopener noreferrer" className="bg-brand-whatsapp text-white px-10 py-5 md:py-6 rounded-full text-[10px] font-bold tracking-[0.3em] uppercase hover:opacity-90 transition-opacity">
+              WhatsApp Us
             </Link>
           </div>
         </div>
@@ -56,7 +65,7 @@ const Hero: React.FC = () => {
                 src="https://ik.imagekit.io/dentisterie/Main%20Website/logo.jpg" 
                 fill
                 className="object-cover group-hover:scale-105 transition-transform duration-1000" 
-                alt="Boutique Clinic"
+                alt="Dentisterie dental clinic in Greater Kailash 1, New Delhi"
                 priority
               />
               <div className="absolute inset-0 bg-gradient-to-tr from-brand-purple/10 via-transparent to-brand-glow/10 pointer-events-none"></div>
@@ -67,8 +76,8 @@ const Hero: React.FC = () => {
               <div className="flex items-center gap-4">
                  <div className="w-3 h-fit rounded-full bg-brand-purple animate-pulse"></div>
                  <div className="flex flex-col">
-                   <span className="text-[10px] font-bold uppercase tracking-widest text-brand-purple">Open Monday to Friday</span>
-                   <span className="text-[9px] font-bold text-gray-400">10:00 AM — 07:00 PM</span>
+                   <span className="text-[10px] font-bold uppercase tracking-widest text-brand-purple">Open {CLINIC_INFO.hours.weekdays}</span>
+                   <span className="text-[9px] font-bold text-gray-400">{CLINIC_INFO.hours.time}</span>
                  </div>
               </div>
             </div>

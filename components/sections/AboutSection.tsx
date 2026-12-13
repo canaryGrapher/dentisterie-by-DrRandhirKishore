@@ -2,6 +2,7 @@
 
 import React from 'react';
 import Image from 'next/image';
+import Link from 'next/link';
 import { 
   StarIcon, 
   MagnifyingGlassIcon, 
@@ -30,7 +31,7 @@ const AboutSection: React.FC = () => {
               <Image 
                 src="https://ik.imagekit.io/dentisterie/Main%20Website/Dr.%20Randhir%20Kishore?updatedAt=1766255791430" 
                 fill
-                alt={CLINIC_INFO.doctorName} 
+                alt={`${CLINIC_INFO.doctorName}, dentist in Greater Kailash 1, New Delhi`}
                 className="object-cover transition-all duration-1000"
               />
               <div className="absolute top-0 right-0 w-full h-full bg-gradient-to-l from-brand-glow/20 to-transparent pointer-events-none"></div>
@@ -41,10 +42,10 @@ const AboutSection: React.FC = () => {
 
           <div className="space-y-8 md:space-y-12">
             <div className="space-y-6">
-              <h2 className="text-[10px] font-bold tracking-[0.5em] text-brand-purple uppercase">Master of the Craft</h2>
-              <h3 className="text-5xl md:text-6xl font-serif-elegant italic text-brand-dark leading-tight">
+              <p className="text-[10px] font-bold tracking-[0.5em] text-brand-purple uppercase">Master of the Craft</p>
+              <h2 className="text-5xl md:text-6xl font-serif-elegant italic text-brand-dark leading-tight">
                 Dr. Randhir <span className="text-brand-purple not-italic font-bold uppercase tracking-tighter">Kishore</span>
-              </h3>
+              </h2>
               <p className="text-xl text-brand-wood font-medium italic border-l-2 border-brand-glow pl-6">
                 {CLINIC_INFO.qualifications}
               </p>
@@ -55,6 +56,9 @@ const AboutSection: React.FC = () => {
                 <p>
                   With 17 years of experience, he has established a legacy in Esthetic Dentistry. His philosophy: <span className="text-brand-dark font-medium italic">&ldquo;Restoration should be a masterpiece of both function and form.&rdquo;</span>
                 </p>
+                <Link href="/dr-randhir-kishore" className="inline-block text-[11px] font-bold uppercase tracking-[0.3em] text-brand-purple underline underline-offset-4">
+                  Meet Dr. Kishore
+                </Link>
               </div>
             </div>
 
@@ -71,7 +75,7 @@ const AboutSection: React.FC = () => {
 
             <div className="bg-[#412154] p-8 md:p-10 rounded-[30px] md:rounded-[40px] shadow-2xl relative overflow-hidden group border border-brand-purple/20">
               <div className="absolute top-0 left-0 w-full h-[1px] bg-gradient-to-r from-transparent via-brand-glow to-transparent opacity-30"></div>
-              <h4 className="font-bold uppercase tracking-[0.4em] text-[10px] mb-6 text-brand-glow">Our Clinical Promise</h4>
+              <p className="font-bold uppercase tracking-[0.4em] text-[10px] mb-6 text-brand-glow">Our Clinical Promise</p>
               <ul className="grid grid-cols-1 md:grid-cols-2 gap-y-4 gap-x-8">
                 {CLINIC_INFO.philosophy.points.map((item, i) => (
                   <li key={i} className="flex items-center gap-3 text-[11px] text-brand-glow/80 font-light">

@@ -4,6 +4,7 @@ import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { HamburgerMenuIcon, Cross2Icon } from '@radix-ui/react-icons';
 import Logo from './Logo';
+import { BOOK_LINK, MAIN_NAV } from '@/data/navigation';
 
 const Navbar: React.FC = () => {
   const [isOpen, setIsOpen] = useState(false);
@@ -15,13 +16,6 @@ const Navbar: React.FC = () => {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  const navLinks = [
-    { name: 'Services', href: '#services' },
-    { name: 'Dr. Kishore', href: '#about' },
-    { name: 'Gallery', href: '#gallery' },
-    { name: 'Contact', href: '#contact' }
-  ];
-
   return (
     <nav className={`fixed w-full z-50 transition-all duration-700 ${scrolled ? 'pt-6 px-6' : 'pt-0 px-0'}`}>
       <div 
@@ -31,12 +25,12 @@ const Navbar: React.FC = () => {
           : 'max-w-full bg-white/95 backdrop-blur-sm px-12 py-5 border-b border-gray-100 shadow-none'
         }`}
       >
-        <Link href="#home" className="transition-transform hover:scale-[1.02] active:scale-95">
+        <Link href="/" aria-label="Dentisterie home" className="transition-transform hover:scale-[1.02] active:scale-95">
           <Logo className={`transition-all duration-700 origin-left ${scrolled ? 'scale-[0.6] md:scale-70' : 'scale-[0.7] md:scale-90'}`} />
         </Link>
 
-        <div className="hidden md:flex items-center space-x-10">
-          {navLinks.map((link) => (
+        <div className="hidden lg:flex items-center space-x-6 xl:space-x-8">
+          {MAIN_NAV.map((link) => (
             <Link
               key={link.name}
               href={link.href}
@@ -50,14 +44,14 @@ const Navbar: React.FC = () => {
 
         <div className="flex items-center gap-4">
           <Link
-            href="#contact"
+            href={BOOK_LINK.href}
             className={`hidden sm:block text-white rounded-full text-[10px] font-bold tracking-widest uppercase transition-all duration-500 transform hover:scale-105 active:scale-95 ${
               scrolled ? 'bg-brand-purple px-6 py-3 shadow-lg' : 'bg-brand-dark px-8 py-4'
             }`}
           >
             Book Appointment
           </Link>
-          <button className="md:hidden p-2 text-brand-dark" onClick={() => setIsOpen(!isOpen)}>
+          <button className="lg:hidden p-2 text-brand-dark" aria-label={isOpen ? 'Close menu' : 'Open menu'} aria-expanded={isOpen} onClick={() => setIsOpen(!isOpen)}>
             {isOpen ? <Cross2Icon className="w-5 h-5" /> : <HamburgerMenuIcon className="w-5 h-5" />}
           </button>
         </div>
@@ -65,23 +59,23 @@ const Navbar: React.FC = () => {
 
       {/* Mobile Menu */}
       {isOpen && (
-        <div className="md:hidden bg-white/98 backdrop-blur-2xl fixed inset-0 z-[100] flex flex-col justify-center items-center space-y-10 animate-in fade-in duration-500">
-          <button onClick={() => setIsOpen(false)} className="absolute top-10 right-10 p-4">
+        <div className="lg:hidden bg-white/98 backdrop-blur-2xl fixed inset-0 z-[100] flex flex-col justify-center items-center space-y-6 animate-in fade-in duration-500">
+          <button onClick={() => setIsOpen(false)} aria-label="Close menu" className="absolute top-10 right-10 p-4">
             <Cross2Icon className="w-8 h-8 text-brand-dark" />
           </button>
-          <Link href="#home" className="text-4xl font-serif-elegant italic text-brand-dark" onClick={() => setIsOpen(false)}>Home</Link>
-          {navLinks.map((link) => (
+          <Link href="/" className="text-3xl font-serif-elegant italic text-brand-dark" onClick={() => setIsOpen(false)}>Home</Link>
+          {MAIN_NAV.map((link) => (
             <Link
               key={link.name}
               href={link.href}
-              className="text-4xl font-serif-elegant italic text-brand-dark"
+              className="text-3xl font-serif-elegant italic text-brand-dark"
               onClick={() => setIsOpen(false)}
             >
               {link.name}
             </Link>
           ))}
           <Link
-            href="#contact"
+            href={BOOK_LINK.href}
             className="bg-brand-purple text-white px-12 py-5 rounded-full text-xs font-bold tracking-widest uppercase mt-4 shadow-xl"
             onClick={() => setIsOpen(false)}
           >

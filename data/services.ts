@@ -2,6 +2,15 @@ import { Service } from '@/types';
 
 export const SERVICES: Service[] = [
   {
+    id: 'full-mouth-rehabilitation',
+    title: 'Full Mouth Rehabilitation',
+    description: 'One coordinated, staged plan to restore how your teeth look, feel and function.',
+    longDescription: 'Implants, crowns and implant supported dentures planned together around a healthy bite, completed in clear stages with temporary teeth in between.',
+    image: 'https://ik.imagekit.io/dentisterie/Main%20Website/Services/Dental%20Implants',
+    icon: 'Activity',
+    tag: 'Flagship',
+  },
+  {
     id: 'rct',
     title: 'Root Canal Treatment',
     description: 'Painless, highly precise therapy using advanced microscopic techniques.',
@@ -35,7 +44,7 @@ export const SERVICES: Service[] = [
     longDescription: 'We use digital imaging to preview your final look before we even start. Precision mapping ensures your new smile fits your personality and features perfectly.',
     image: 'https://ik.imagekit.io/dentisterie/Main%20Website/Services/Smile%20Design',
     icon: 'Smile',
-    tag: 'Esthetic',
+    tag: 'Flagship',
   },
   {
     id: 'invisalign',
