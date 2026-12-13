@@ -13,8 +13,8 @@ export const DOCTOR_PHOTO =
   'https://ik.imagekit.io/dentisterie/Main%20Website/Dr.%20Randhir%20Kishore?updatedAt=1766255791430';
 export const LOGO_URL = `${SITE_URL}/favicons/web-app-manifest-512x512.png`;
 
-/** Clinic pin. Verify against the Google Business Profile pin before launch. */
-export const GEO = { latitude: 28.5504, longitude: 77.2419 };
+/** Clinic pin, plus code G6XM+7P New Delhi (confirmed by the clinic). */
+export const GEO = { latitude: 28.548528, longitude: 77.234769 };
 export const POSTAL_CODE = '110048';
 
 export function absoluteUrl(path: string): string {
