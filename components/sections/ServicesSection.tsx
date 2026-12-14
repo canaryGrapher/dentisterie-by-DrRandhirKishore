@@ -6,18 +6,20 @@ import Link from 'next/link';
 import { ChevronRightIcon } from '@radix-ui/react-icons';
 import { SERVICES } from '@/data/services';
 
+/** Flagship services have their own cards above, so the grid shows the other treatments. */
+const FLAGSHIP_IDS = ['smile-design', 'full-mouth-rehabilitation'];
+
 const ServicesSection: React.FC = () => {
 
   return (
-    <section id="services" className="py-24 md:py-32 bg-white scroll-mt-32">
+    <section id="treatments" className="py-24 md:py-32 bg-white scroll-mt-32">
       <div className="max-w-7xl mx-auto px-6">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 mb-16 items-end">
           <div className="lg:col-span-8">
-            <h2 className="text-[10px] font-bold tracking-[0.5em] text-brand-purple uppercase mb-5">Curated Dental Excellence</h2>
-            <h3 className="text-5xl md:text-6xl font-serif-elegant italic text-brand-dark leading-[1.1]">
-              Crafting <span className="not-italic uppercase font-bold tracking-tighter">Precision</span> <br /> 
-              Restoring <span className="not-italic uppercase font-bold tracking-tighter">Confidence</span>
-            </h3>
+            <p className="text-[10px] font-bold tracking-[0.5em] text-brand-purple uppercase mb-5">Curated Dental Excellence</p>
+            <h2 className="text-5xl md:text-6xl font-serif-elegant italic text-brand-dark leading-[1.1]">
+              Treatments in <span className="not-italic uppercase font-bold tracking-tighter">Greater Kailash 1</span>
+            </h2>
           </div>
           <div className="lg:col-span-4">
              <div className="border-l border-brand-gold pl-6 py-1">
@@ -29,7 +31,7 @@ const ServicesSection: React.FC = () => {
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {SERVICES.map((s) => (
+          {SERVICES.filter((s) => !FLAGSHIP_IDS.includes(s.id)).map((s) => (
             <Link
               key={s.id}
               href={`/services/${s.id}`}
@@ -40,7 +42,7 @@ const ServicesSection: React.FC = () => {
                 <Image 
                   src={s.image} 
                   fill
-                  alt={s.title} 
+                  alt={`${s.title} at Dentisterie, Greater Kailash 1`} 
                   className="object-cover group-hover:scale-110 transition-all duration-1000"
                 />
                 <div className="absolute inset-0 bg-brand-purple/5 group-hover:bg-transparent transition-colors duration-700"></div>
@@ -50,7 +52,7 @@ const ServicesSection: React.FC = () => {
               </div>
               
               <div className="space-y-4 flex-grow px-6">
-                <h4 className="text-2xl font-bold text-brand-dark group-hover:text-white transition-colors tracking-tight">{s.title}</h4>
+                <h3 className="text-2xl font-bold text-brand-dark group-hover:text-white transition-colors tracking-tight">{s.title}</h3>
                 <p className="text-sm text-gray-500 group-hover:text-white/80 leading-relaxed transition-colors font-light">
                   {s.description}
                 </p>

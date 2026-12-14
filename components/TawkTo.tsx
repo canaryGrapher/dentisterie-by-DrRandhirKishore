@@ -6,7 +6,7 @@ export default function TawkTo() {
   return (
     <Script
       id="tawk-to"
-      strategy="afterInteractive"
+      strategy="lazyOnload"
       dangerouslySetInnerHTML={{
         __html: `
           var Tawk_API=Tawk_API||{}, Tawk_LoadStart=new Date();

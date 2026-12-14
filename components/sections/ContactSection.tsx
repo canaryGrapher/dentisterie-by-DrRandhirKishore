@@ -7,15 +7,12 @@ import {
   HomeIcon,
   ChatBubbleIcon,
   ClockIcon,
-  CheckCircledIcon,
-  ArrowRightIcon,
   StarIcon
 } from '@radix-ui/react-icons';
 import { CLINIC_INFO } from '@/data/clinic';
+import BookingForm from '@/components/booking/BookingForm';
 
 const ContactSection: React.FC = () => {
-  const [isSubmitted, setIsSubmitted] = useState(false);
-  const [loading, setLoading] = useState(false);
   const [isMobile, setIsMobile] = useState(false);
   const contactData = CLINIC_INFO.contactSection;
 
@@ -30,17 +27,6 @@ const ContactSection: React.FC = () => {
     return () => window.removeEventListener('resize', checkScreenSize);
   }, []);
 
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    setLoading(true);
-    setTimeout(() => {
-      setLoading(false);
-      setIsSubmitted(true);
-    }, contactData.form.button.loadingTimeout);
-  };
-
-  const inputClasses = "w-full bg-brand-cream border-none rounded-xl px-5 py-4 focus:ring-2 focus:ring-brand-purple/10 text-sm transition-all outline-none h-[54px]";
-  const labelClasses = "text-[9px] uppercase tracking-[0.2em] font-bold text-gray-400 block mb-2";
 
   return (
     <section id={isMobile ? "contact-section" : "contact"} className="py-24 md:py-32 bg-brand-cream relative overflow-hidden scroll-mt-24">
@@ -136,6 +122,10 @@ const ContactSection: React.FC = () => {
               </Link>
 
 
+            </div>
+
+            <div className="bg-white p-8 rounded-[32px] shadow-sm">
+              <BookingForm />
             </div>
           </div>
         </div>
