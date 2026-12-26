@@ -12,8 +12,8 @@ export const CLINIC_INFO = {
     hoverText: 'View Location',
   },
   contact: {
-    phone: '+918595354050',
-    whatsapp: '918595354050',
+    phone: '+919818683664',
+    whatsapp: '+919818683664',
     email: 'info@dentisterie.in',
     phoneCardTitle: 'Call to book an appointment',
     phoneHoverText: 'Call Now',
