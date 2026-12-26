@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import Link from 'next/link';
 import { HamburgerMenuIcon, Cross2Icon } from '@radix-ui/react-icons';
 import Logo from './Logo';
@@ -8,67 +8,65 @@ import { BOOK_LINK, MAIN_NAV } from '@/data/navigation';
 
 const Navbar: React.FC = () => {
   const [isOpen, setIsOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
-
-  useEffect(() => {
-    const handleScroll = () => setScrolled(window.scrollY > 20);
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
 
   return (
-    <nav className={`fixed w-full z-50 transition-all duration-700 ${scrolled ? 'pt-6 px-6' : 'pt-0 px-0'}`}>
-      <div 
-        className={`mx-auto flex justify-between items-center transition-all duration-700 ease-in-out ${
-          scrolled 
-          ? 'max-w-7xl bg-white/70 backdrop-blur-md rounded-full px-8 py-3 border border-white/20 shadow-2xl' 
-          : 'max-w-full bg-white/95 backdrop-blur-sm px-12 py-5 border-b border-gray-100 shadow-none'
-        }`}
-      >
-        <Link href="/" className="transition-transform hover:scale-[1.02] active:scale-95">
-          <Logo className={`transition-all duration-700 origin-left ${scrolled ? 'scale-[0.6] md:scale-70' : 'scale-[0.7] md:scale-90'}`} />
+    <nav className="fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-5 sm:pt-4 md:px-6">
+      <div className="mx-auto flex max-w-6xl items-center justify-between rounded-full bg-brand-purple px-4 py-2.5 shadow-[0_18px_40px_-14px_rgba(115,56,149,0.62),0_8px_18px_-10px_rgba(17,17,17,0.28)] sm:px-6 sm:py-3 md:px-8">
+        <Link
+          href="/"
+          className="rounded-full transition-transform hover:scale-[1.02] active:scale-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-gold"
+        >
+          <Logo tone="inverse" className="origin-left scale-[0.58] sm:scale-[0.64] md:scale-[0.7]" />
         </Link>
 
-        <div className="hidden lg:flex items-center space-x-6 xl:space-x-8">
+        <div className="hidden xl:flex items-center gap-5 2xl:gap-7">
           {MAIN_NAV.map((link) => (
             <Link
               key={link.name}
               href={link.href}
-              className="text-[10px] font-bold tracking-[0.3em] uppercase text-gray-500 hover:text-brand-purple transition-colors relative group"
+              className="relative whitespace-nowrap text-[10px] font-bold tracking-[0.18em] uppercase text-white/90 transition-colors hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-gold group"
             >
               {link.name}
-              <span className="absolute -bottom-1 left-0 w-0 h-[1.5px] bg-brand-purple transition-all group-hover:w-full"></span>
+              <span className="absolute -bottom-1 left-0 h-[1.5px] w-0 bg-brand-gold transition-all group-hover:w-full"></span>
             </Link>
           ))}
         </div>
 
-        <div className="flex items-center gap-4">
+        <div className="flex items-center gap-2 sm:gap-3">
           <Link
             href={BOOK_LINK.href}
-            className={`hidden sm:block text-white rounded-full text-[10px] font-bold tracking-widest uppercase transition-all duration-500 transform hover:scale-105 active:scale-95 ${
-              scrolled ? 'bg-brand-purple px-6 py-3 shadow-lg' : 'bg-brand-dark px-8 py-4'
-            }`}
+            className="hidden sm:inline-flex items-center whitespace-nowrap rounded-full bg-white px-5 py-2.5 text-[10px] font-bold tracking-widest uppercase text-brand-dark shadow-[0_8px_16px_-8px_rgba(17,17,17,0.35)] transition-transform hover:scale-105 active:scale-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white md:px-6 md:py-3"
           >
             Book Appointment
           </Link>
-          <button className="lg:hidden p-2 text-brand-dark" aria-label={isOpen ? 'Close menu' : 'Open menu'} aria-expanded={isOpen} onClick={() => setIsOpen(!isOpen)}>
-            {isOpen ? <Cross2Icon className="w-5 h-5" /> : <HamburgerMenuIcon className="w-5 h-5" />}
+          <button
+            className="xl:hidden rounded-full p-2.5 text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-gold"
+            aria-label={isOpen ? 'Close menu' : 'Open menu'}
+            aria-expanded={isOpen}
+            onClick={() => setIsOpen(!isOpen)}
+          >
+            {isOpen ? <Cross2Icon className="h-5 w-5" /> : <HamburgerMenuIcon className="h-5 w-5" />}
           </button>
         </div>
       </div>
 
-      {/* Mobile Menu */}
       {isOpen && (
-        <div className="lg:hidden bg-white/98 backdrop-blur-2xl fixed inset-0 z-[100] flex flex-col justify-center items-center space-y-6 animate-in fade-in duration-500">
-          <button onClick={() => setIsOpen(false)} aria-label="Close menu" className="absolute top-10 right-10 p-4">
-            <Cross2Icon className="w-8 h-8 text-brand-dark" />
+        <div className="xl:hidden fixed inset-0 z-[100] flex flex-col items-center justify-center space-y-6 bg-brand-purple px-6 animate-in fade-in duration-500">
+          <button
+            onClick={() => setIsOpen(false)}
+            aria-label="Close menu"
+            className="absolute top-8 right-8 rounded-full p-3 text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-gold"
+          >
+            <Cross2Icon className="h-8 w-8" />
           </button>
-          <Link href="/" className="text-3xl font-serif-elegant italic text-brand-dark" onClick={() => setIsOpen(false)}>Home</Link>
+          <Link href="/" className="text-3xl font-serif-elegant italic text-white" onClick={() => setIsOpen(false)}>
+            Home
+          </Link>
           {MAIN_NAV.map((link) => (
             <Link
               key={link.name}
               href={link.href}
-              className="text-3xl font-serif-elegant italic text-brand-dark"
+              className="text-3xl font-serif-elegant italic text-white"
               onClick={() => setIsOpen(false)}
             >
               {link.name}
@@ -76,7 +74,7 @@ const Navbar: React.FC = () => {
           ))}
           <Link
             href={BOOK_LINK.href}
-            className="bg-brand-purple text-white px-12 py-5 rounded-full text-xs font-bold tracking-widest uppercase mt-4 shadow-xl"
+            className="mt-4 rounded-full bg-white px-12 py-5 text-xs font-bold tracking-widest uppercase text-brand-dark shadow-[0_12px_24px_-10px_rgba(17,17,17,0.4)]"
             onClick={() => setIsOpen(false)}
           >
             Book Appointment
