@@ -39,13 +39,26 @@ describe('internal links', () => {
   });
 
   it('menu and footer link to pages that exist', () => {
-    const links = [...MAIN_NAV, ...FOOTER_COLUMNS.flatMap((c) => c.links)];
+    const links = [
+      ...MAIN_NAV.flatMap((link) => [link, ...(link.children ?? [])]),
+      ...FOOTER_COLUMNS.flatMap((c) => c.links),
+    ];
     for (const link of links) expect(isKnownRoute(link.href), link.href).toBe(true);
   });
 
-  it('puts the three flagship pages first in the menu', () => {
-    expect(MAIN_NAV.slice(0, 3).map((l) => l.href)).toEqual([
-      '/services/smile-design', '/services/full-mouth-rehabilitation', '/international-patients',
+  it('keeps Smile Design in the menu and lists the other treatments under Treatments', () => {
+    expect(MAIN_NAV.map((l) => l.href)).toContain('/services/smile-design');
+    expect(MAIN_NAV.map((l) => l.href)).toContain('/smile-gallery');
+    const treatments = MAIN_NAV.find((l) => l.name === 'Treatments');
+    expect(treatments?.children?.map((l) => l.href)).toEqual([
+      '/services/full-mouth-rehabilitation',
+      '/services/rct',
+      '/services/implants',
+      '/services/cosmetic',
+      '/services/invisalign',
+      '/services/whitening',
+      '/services/cad-cam',
     ]);
+    expect(treatments?.children?.some((l) => l.href === '/services/smile-design')).toBe(false);
   });
 });

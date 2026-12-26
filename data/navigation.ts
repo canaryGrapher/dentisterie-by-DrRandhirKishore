@@ -3,14 +3,26 @@ import { BOOK_HREF } from '@/lib/site';
 export interface NavLink {
   name: string;
   href: string;
+  children?: NavLink[];
 }
 
-/** Main menu: the three flagship pages first, then Treatments, FAQs and Blog (site structure rule). */
+/** Treatments listed under the Treatments menu. Smile Design stays a top-level link. */
+export const TREATMENT_NAV: NavLink[] = [
+  { name: 'Full Mouth Rehabilitation', href: '/services/full-mouth-rehabilitation' },
+  { name: 'Root Canal Treatment', href: '/services/rct' },
+  { name: 'Dental Implants', href: '/services/implants' },
+  { name: 'Cosmetic Dentistry', href: '/services/cosmetic' },
+  { name: 'Invisalign and Aligners', href: '/services/invisalign' },
+  { name: 'Teeth Whitening', href: '/services/whitening' },
+  { name: 'CAD-CAM Crowns', href: '/services/cad-cam' },
+];
+
+/** Main menu: Smile Design stays visible, other treatments sit under Treatments, then Gallery, FAQs and Blog. */
 export const MAIN_NAV: NavLink[] = [
   { name: 'Smile Design', href: '/services/smile-design' },
-  { name: 'Full Mouth Rehab', href: '/services/full-mouth-rehabilitation' },
   { name: 'International', href: '/international-patients' },
-  { name: 'Treatments', href: '/#treatments' },
+  { name: 'Treatments', href: '/#treatments', children: TREATMENT_NAV },
+  { name: 'Gallery', href: '/smile-gallery' },
   { name: 'FAQs', href: '/faq' },
   { name: 'Blog', href: '/blog' },
 ];
