@@ -96,6 +96,18 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en-IN" className="scroll-smooth">
+      <head>
+        <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PXJQWN5L"></script>
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+`,
+          }}
+        />
+      </head>
       <body className={`${plusJakarta.variable} ${cormorant.variable} font-sans`}>
         <FaviconLinks />
         <JsonLd data={[clinicSchema(), websiteSchema()]} />

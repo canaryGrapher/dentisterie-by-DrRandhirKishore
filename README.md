@@ -139,7 +139,6 @@ See `.env.example`.
 | --- | --- |
 | `NEXT_PUBLIC_WEB3FORMS_KEY` | Booking form email delivery |
 | `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION` | Google Search Console verification meta tag |
-| `NEXT_PUBLIC_GA_ID` | Google Analytics |
 | `NEXT_PUBLIC_CLARITY_ID` | Microsoft Clarity |
 
 ## Testing
@@ -168,23 +167,20 @@ The site can be deployed on:
 
 ## Analytics Setup
 
-The website includes support for Google Analytics and Microsoft Clarity. To enable them:
+Google Tag Manager (`GTM-PXJQWN5L`) is installed in the root layout so it loads on every page. Search Console verification uses `public/google0b1d3bbdd9414e95.html`.
+
+Microsoft Clarity is optional. To enable it:
 
 1. Create a `.env.local` file in the root directory
-2. Add your tracking IDs:
+2. Add your Clarity project ID:
 
 ```env
-# Google Analytics Tracking ID (format: G-XXXXXXXXXX)
-NEXT_PUBLIC_GA_ID=G-XXXXXXXXXX
-
-# Microsoft Clarity Project ID
 NEXT_PUBLIC_CLARITY_ID=your-clarity-project-id
 ```
 
-3. Get your Google Analytics ID from [Google Analytics](https://analytics.google.com/)
-4. Get your Clarity Project ID from [Microsoft Clarity](https://clarity.microsoft.com/)
+3. Get your Clarity Project ID from [Microsoft Clarity](https://clarity.microsoft.com/)
 
-The analytics scripts will automatically load if the environment variables are set.
+The Clarity script loads only when that environment variable is set.
 
 ## Favicon Setup
 
